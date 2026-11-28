@@ -1,18 +1,16 @@
-#include<iostream>
-#include<string>
-#include<iomanip>
+#include<bits/stdc++.h>
 using namespace std;
 
-struct QLVatTu{
+struct QLVatTu{ //Cau truc vat tu
     string ma;
     string ten;
     int soLuong;
     double donGia;
-    double thanhTien;
+    double thanhTien=soLuong*donGia;
     string phanLoai;
 };
 
-struct Node
+struct Node //Cau truc nut vat tu
 {
     QLVatTu data;
     Node * next;
@@ -46,6 +44,7 @@ else{
     l.tail=p;
 }
 }
+//Duyet va in danh sach
 void duyetIn(List &l){
     Node*p=l.head;
     if (p==NULL){
@@ -146,4 +145,129 @@ void ThemCoThuTu(List &l, QLVatTu vt) {
         l.tail = p;
     }
    
+}
+
+//Sap xep selection -trantu 
+void SelectionSort(List &L){
+    if (L.head==NULL) 
+    {
+        cout<<"DS rong \n";
+        return;
+    }
+    Node *p = L.head;
+    while (p != NULL) {
+        Node *q = p->next;
+        while (q != NULL) {
+            if (p->data.thanhTien > q->data.thanhTien) {
+                swap(p->data, q->data);
+            }
+            q=q->next;
+        }
+    }
+    cout<<"Danh sach sau khi sap xep: \n";
+    duyetIn(L);
+
+}
+
+//Tim kiem theo ma vat tu(tim kiem tuyen tinh) -trantu
+Node *TimKiem(List L,string maVT){
+    Node *p=L.head;
+    while(p!=NULL){
+        if (p->data.ma=maVT){
+            return p;
+        }
+        p=p->next;
+    }
+    if (p->next==NULL){
+        cout<<"Khong tim thay vat tu co ma: "<<maVT<<endl;
+        return NULL;
+    }
+}
+//Thong ke dem so luong vat tu theo phan loai kho -trantu
+void DemSoLuongTheoKho(List L){
+    if (L.head==NULL) 
+    {
+        cout<<"DS rong \n";
+        return;
+    }
+    Node *p=L.head;
+    int demK1=0,demK2=0,demK3=0;
+    while(p!=NULL){
+        if (p->data.PhanLoai=="K1"){
+            demK1++;
+        }
+        else if (p->data.PhanLoai=="K2"){
+            demK2++;
+        }
+        else if (p->data.PhanLoai=="K3"){
+            demK3++;
+        }
+        p=p->next;
+    }
+    cout<<"So luong vat tu trong kho K1: "<<demK1<<endl;
+    cout<<"So luong vat tu trong kho K2: "<<demK2<<endl;
+    cout<<"So luong vat tu trong kho K3: "<<demK3<<endl;
+}
+//Thong ke tong thanh tien cac vat tu theo kho -trantu
+void TongThanhTien(List L){
+    if (L.head==NULL) 
+    {
+        cout<<"DS rong \n";
+        return;
+    }
+    Node *p=L.head;
+    int tongK1=0,tongK2=0,tongK3=0;
+    while (p!=NULL){
+        if (p->data.PhanLoai=="K1"){
+            tongK1+=p->data.thanhTien;
+        }
+        else if (p->data.PhanLoai=="K2"){
+            tongK2+=p->data.thanhTien;
+        }
+        else if (p->data.PhanLoai=="K3"){
+            tongK3+=p->data.thanhTien;
+        }
+        p=p->next;
+    }
+    cout<<"Tong thanh tien cac vat tu trong kho K1: "<<tongK1<<endl;
+    cout<<"Tong thanh tien cac vat tu trong kho K2: "<<tongK2<<endl;
+    cout<<"Tong thanh tien cac vat tu trong kho K3: "<<tongK3<<endl;
+}
+
+//Vat tu co don gia cao nhat -trantu
+void DonGiaCaoNhat(List L){
+     if (L.head==NULL){
+        cout<<"DS rong \n";
+        return;
+     }
+     Node *p=L.head;;
+     Node *maxNode=L.head;;
+     while (p!=NULL){
+        if (p-.data.donGia>maxNode->data.donGia){
+            maxNode=p;
+        }
+        p=p->next;
+     }
+     cout<<"Vat tu co don gia cao nhat: "<<endl;
+     cout<<left<<setw(10)<<"Ma VT"<<setw(25)<<"Ten VT"<<setw(5)<<"SL"<<setw(10)<<"Don gia"<<setw(10)<<"Thanh tien"<<setw(5)<<"PL"<<endl;
+     cout<<left<<setw(10)<<maxNode->data.ma<<setw(25)<<maxNode->data.ten<<setw(5)<<maxNode->data.soLuong<<setw(10)<<maxNode->data.donGia<<setw(10)<<maxNode->data.thanhTien<<setw(5)<<maxNode->data.phanLoai<<endl; 
+}
+
+//Vat tu co thanh tien nho nhat -trantu
+void ThanhTienNhoNhat(List L){
+    if (L.head==NULL){
+        cout<<"DS rong \n";
+        return;
+     }
+     Node *p=L.head;;
+     Node *minNode=L.head;;
+     while (p!=NULL){
+        if (p-.data.thanhTien<minNode->data.thanhTien){
+            minNode=p;
+        }
+        p=p->next;
+     }
+     cout<<"Vat tu co thanh tien nho nhat: "<<endl;
+     cout<<left<<setw(10)<<"Ma VT"<<setw(25)<<"Ten VT"<<setw(5)<<"SL"<<setw(10)<<"Don gia"<<setw(10)<<"Thanh tien"<<setw(5)<<"PL"<<endl;
+     cout<<left<<setw(10)<<minNode->data.ma<<setw(25)<<minNode->data.ten<<setw(5)<<minNode->data.soLuong<<setw(10)<<minNode->data.donGia<<setw(10)<<minNode->data.thanhTien<<setw(5)<<minNode->data.phanLoai<<endl; 
 }
