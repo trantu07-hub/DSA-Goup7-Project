@@ -305,10 +305,9 @@ void ThemCoThuTu(List &l, QLVatTu vt)
     }
 }
 
-// Sap xep selection -trantu
-void SelectionSort(List &L)
-{
-    if (L.head == NULL)
+//Sap xep selection -trantu 
+void SelectionSort(List &L){
+    if (L.head==NULL) 
     {
         cout << "DS rong \n";
         return;
