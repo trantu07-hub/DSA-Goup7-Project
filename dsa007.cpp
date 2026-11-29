@@ -98,6 +98,117 @@ for (int i=0;i<n;i++){
 
 }
 }
+//2.1
+//Doc danh sach vat tu tu file txt (vd: ma|ten|soLuong|donGia|thanhTien|phanLoai)--minh
+void DocFile(List &L, string tenFile){
+    ifstream f(tenFile);
+    if (!f.is_open()){
+        cout<<"Khong mo duoc file!\n";
+        return;
+    }
+    //Xoa danh sach cu truoc khi doc lai
+    while (L.head!=NULL){
+        Node *tam=L.head;
+        L.head=L.head->next;
+        delete tam;
+    }
+    L.tail=NULL;
+
+    QLVatTu vt;
+    while (getline(f, vt.ma, '|')){
+        while (!vt.ma.empty() && (vt.ma[0]=='\n' || vt.ma[0]=='\r')){
+            vt.ma.erase(0, 1);
+        }
+        if (!getline(f, vt.ten, '|')) break;
+        if (!(f>>vt.soLuong)) break;
+        f.ignore(100, '|');
+        if (!(f>>vt.donGia)) break;
+        f.ignore(100, '|');
+        if (!(f>>vt.thanhTien)) break;
+        f.ignore(100, '|');
+        getline(f, vt.phanLoai);
+        if (!vt.phanLoai.empty() && vt.phanLoai.back()=='\r'){
+            vt.phanLoai.pop_back();
+        }
+        themCuoi(L, vt);
+    }
+    f.close();
+    cout<<"Doc file thanh cong!\n";
+}
+//Luu danh sach vat tu ra file
+void LuuFile(List L, string tenFile){
+    if (L.head==NULL){
+        cout<<"DS rong \n";
+        return;
+    }
+    ofstream f(tenFile);
+    if (!f.is_open()){
+        cout<<"Khong mo duoc file de ghi!\n";
+        return;
+    }
+
+    f<<fixed<<setprecision(2);
+    Node *p=L.head;
+    while (p!=NULL){
+        f<<p->data.ma<<"|"
+         <<p->data.ten<<"|"
+         <<p->data.soLuong<<"|"
+         <<p->data.donGia<<"|"
+         <<p->data.thanhTien<<"|"
+         <<p->data.phanLoai<<endl;
+        p=p->next;
+    }
+    f.close();
+    cout<<"Luu file thanh cong!\n";
+}
+//2.2
+//Hien thi danh sach (day du & theo yeu cau)--minh
+void InTieuDe(){
+    cout<<left<<setw(10)<<"Ma VT"<<setw(25)<<"Ten VT"<<setw(8)<<"SL"<<setw(12)<<"Don gia"<<setw(15)<<"Thanh tien"<<setw(5)<<"PL"<<endl;
+}
+
+void In1VatTu(QLVatTu vt){
+    cout<<fixed<<setprecision(2);
+    cout<<left<<setw(10)<<vt.ma<<setw(25)<<vt.ten<<setw(8)<<vt.soLuong<<setw(12)<<vt.donGia<<setw(15)<<vt.thanhTien<<setw(5)<<vt.phanLoai<<endl;
+}
+
+//Hien thi day du danh sach
+void HienThiDayDu(List L){
+    if (L.head==NULL){
+        cout<<"DS rong \n";
+        return;
+    }
+    InTieuDe();
+    Node *p=L.head;
+    while (p!=NULL){
+        In1VatTu(p->data);
+        p=p->next;
+    }
+}
+
+//Hien thi danh sach theo yeu cau (loc theo ma kho K1/K2/K3)
+void HienThiTheoKho(List L, string maKho){
+    if (L.head==NULL){
+        cout<<"DS rong \n";
+        return;
+    }
+    Node *p=L.head;
+    int dem=0;
+    while (p!=NULL){
+        if (p->data.phanLoai==maKho){
+            if (dem==0){
+                cout<<"Danh sach vat tu trong kho "<<maKho<<":\n";
+                InTieuDe();
+            }
+            In1VatTu(p->data);
+            dem++;
+        }
+        p=p->next;
+    }
+    if (dem==0){
+        cout<<"Khong co vat tu nao trong kho "<<maKho<<endl;
+    }
+}
 //-------------
 //dang lam nhe
 //them o nho vao dau
