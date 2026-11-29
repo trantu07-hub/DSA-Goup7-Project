@@ -257,7 +257,51 @@ void ThemCoThuTu(List &l, QLVatTu vt) {
     }
    
 }
-
+//chen vi tri
+void ThemViTri(List &l, QLVatTu vt, int k) {
+    int n = demNut(l);
+    if (k < 0 || k > n) { cout << "Vi tri khong hop le\n"; return; }
+    if (k == 0) { ThemDau(l, vt); return; }
+    if (k == n) { themCuoi(l, vt); return; }
+    Node *q = l.head;
+    for (int i = 0; i < k - 1; i++) q = q->next;
+    ThemSau(l, q, vt);
+}
+//2.4
+//loai ptu khoi dau danh sach
+void XoaDau(List &l) {
+    if (l.head == NULL) return;
+    Node *p = l.head;
+    l.head = p->next;
+    if (l.head == NULL) l.tail = NULL;
+    delete p;
+}
+//loai ptu khoi cuoi danh sach
+void XoaCuoi(List &l) {
+    if (l.head == NULL) return;
+    if (l.head == l.tail) {
+        delete l.head;
+        l.head = l.tail = NULL;
+        return;
+    }
+    Node *q = l.head;
+    while (q->next != l.tail) q = q->next;
+    delete l.tail;
+    q->next = NULL;
+    l.tail = q;
+}
+//loai ptu theo vi tri
+void XoaViTri(List &l, int k) {
+    int n = demNut(l);
+    if (k < 0 || k >= n) { cout << "Vi tri khong hop le\n"; return; }
+    if (k == 0) { XoaDau(l); return; }
+    if (k == n - 1) { XoaCuoi(l); return; }
+    Node *q = l.head;
+    for (int i = 0; i < k - 1; i++) q = q->next;
+    Node *p = q->next;
+    q->next = p->next;
+    delete p;
+}
 //Sap xep selection -trantu 
 void SelectionSort(List &L){
     if (L.head==NULL) 
